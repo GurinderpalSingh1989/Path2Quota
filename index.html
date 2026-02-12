@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Path2Quota | AE Insights</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Path2Quota Dashboard</h1>
+      <p>Weekly forecast and coaching insights for your 7 AEs.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Team Inputs</h2>
+        <div class="controls">
+          <label>
+            Team Monthly Quota ($)
+            <input id="teamQuota" type="number" value="700000" min="0" step="1000" />
+          </label>
+          <label>
+            Days Left in Month
+            <input id="daysLeft" type="number" value="12" min="0" step="1" />
+          </label>
+          <label>
+            Avg Sales Cycle (days)
+            <input id="salesCycle" type="number" value="45" min="1" step="1" />
+          </label>
+          <button id="recalc">Recalculate</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Rep Metrics (HubSpot + Gong)</h2>
+        <p class="hint">Edit these values per rep. "Commit" is weighted pipeline likely to close this month.</p>
+        <div class="table-wrap">
+          <table id="repTable">
+            <thead>
+              <tr>
+                <th>Rep</th>
+                <th>Monthly Quota ($)</th>
+                <th>Closed Won MTD ($)</th>
+                <th>Commit Pipeline ($)</th>
+                <th>Best Case Pipeline ($)</th>
+                <th>Discovery Calls (Gong)</th>
+                <th>Demo-to-Close %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Insights</h2>
+        <div id="summary" class="summary-grid"></div>
+        <h3>Rep-level Guidance</h3>
+        <div id="repInsights"></div>
+      </section>
+    </main>
+
+    <template id="repRowTemplate">
+      <tr>
+        <td class="rep-name"></td>
+        <td><input data-field="quota" type="number" min="0" step="1000" /></td>
+        <td><input data-field="won" type="number" min="0" step="1000" /></td>
+        <td><input data-field="commit" type="number" min="0" step="1000" /></td>
+        <td><input data-field="bestCase" type="number" min="0" step="1000" /></td>
+        <td><input data-field="discovery" type="number" min="0" step="1" /></td>
+        <td><input data-field="demoClose" type="number" min="0" max="100" step="1" /></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
